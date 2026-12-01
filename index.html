@@ -1,285 +1,235 @@
-<!DOCTYPE html>
+                                                                                                           <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StaffBook | Employee Management Portal</title>
+  <title>StaffBook - Employee Management</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background-color: #f4f7f9; color: #2c3e50; overflow-x: hidden; line-height: 1.5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background-color: #f4f7f9; color: #222; padding: 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
 
-    /* Top Navbar */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    header {
       background-color: #ffffff;
-      padding: 14px 22px;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      position: sticky;
-      top: 0;
-      z-index: 900;
-    }
-    .brand-toggle {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: #1e293b;
-    }
-    .brand-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      background-color: #2563eb;
-      color: #ffffff;
-      border-radius: 7px;
-      font-size: 17px;
-    }
-
-    /* Left Navigation Sidebar */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: -300px;
-      width: 280px;
-      height: 100%;
-      background-color: #ffffff;
-      border-right: 1px solid #e2e8f0;
-      padding: 20px 16px;
-      transition: left 0.3s ease;
-      z-index: 1000;
-      box-shadow: 4px 0 20px rgba(15, 23, 42, 0.08);
-    }
-    .sidebar.open { left: 0; }
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 8px 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #1e293b;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      color: #64748b;
-      font-size: 24px;
-      cursor: pointer;
-    }
-
-    /* Navigation Menu Items */
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .nav-item {
-      padding: 12px 14px;
+      border: 1px solid #dce3ea;
       border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.2s;
+      padding: 16px 20px;
+      margin-bottom: 16px;
     }
-    .nav-item:hover { background-color: #f1f5f9; color: #1e293b; }
-    .nav-item.active {
-      background-color: #eff6ff;
-      color: #2563eb;
-      font-weight: 600;
-    }
+    header h1 { font-size: 1.4rem; color: #1e3a5f; }
+    header p { font-size: 0.85rem; color: #5a6a7e; margin-top: 4px; }
 
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.25);
-      z-index: 999;
-    }
-    .overlay.active { display: block; }
-
-    /* Page Sections (Only active page shows) */
-    .container { max-width: 960px; margin: 24px auto; padding: 0 16px 40px; }
-    .page-section { display: none; animation: fadeIn 0.25s ease; }
-    .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .banner {
-      background: linear-gradient(120deg, #1d4ed8, #3b82f6);
-      color: #ffffff;
-      padding: 24px 20px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
     .card {
       background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 22px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      border: 1px solid #dce3ea;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 16px; color: #1e293b; }
-    .detail-label { color: #64748b; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
-    label { display: block; font-size: 0.85rem; font-weight: 500; color: #475569; margin: 12px 0 5px; }
+    .card h2 { font-size: 1.05rem; color: #1e3a5f; margin-bottom: 12px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.8rem; color: #4a5568; margin-bottom: 4px; font-weight: bold; }
     input, select {
       width: 100%;
-      padding: 10px 12px;
-      background-color: #f8fafc;
+      padding: 9px 10px;
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      color: #1e293b;
-      font-size: 0.92rem;
-    }
-    button.action-btn {
-      width: 100%;
-      padding: 11px;
-      margin-top: 18px;
-      border: none;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #ffffff;
-      cursor: pointer;
-    }
-    .btn-teal { background-color: #0d9488; }
-    .btn-blue { background-color: #2563eb; }
-    .btn-red { background-color: #dc2626; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #e2e8f0; }
-    th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; background-color: #f8fafc; }
-    .log-box { font-size: 0.9rem; color: #475569; }
-    .log-box div { padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
-    .profile-box {
+      border-radius: 5px;
       background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 16px;
-      display: none;
+      font-size: 0.9rem;
     }
+
+    .btn-row { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    .btn-save { background-color: #1976d2; }
+    .btn-cancel { background-color: #64748b; display: none; }
+    .btn-edit { background-color: #0284c7; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-delete { background-color: #dc2626; padding: 6px 10px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th { background-color: #f1f5f9; color: #334155; font-size: 0.82rem; }
+    tr:hover { background-color: #f8fafc; }
+    .actions { display: flex; gap: 6px; }
   </style>
 </head>
 <body>
 
-  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="container">
+  <header>
+    <h1>StaffBook - Employee Table Management</h1>
+    <p>Add, Modify, and Delete Employee Records</p>
+  </header>
 
-  <!-- Left Sidebar Navigation -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <h3>StaffBook Menu</h3>
-      <button class="close-btn" onclick="toggleSidebar()">&times;</button>
-    </div>
-    <ul class="nav-list">
-      <li class="nav-item active" onclick="openPage('dashboard', this)">📊 Dashboard Overview</li>
-      <li class="nav-item" onclick="openPage('add-emp', this)">➕ Add New Employee</li>
-      <li class="nav-item" onclick="openPage('emp-details', this)">👤 Employee Details</li>
-      <li class="nav-item" onclick="openPage('update-emp', this)">✏️ Update Salary / Role</li>
-      <li class="nav-item" onclick="openPage('directory', this)">📋 Employee Directory</li>
-      <li class="nav-item" onclick="openPage('logs', this)">🕒 Activity Log</li>
-    </ul>
-  </aside>
-
-  <!-- Top Navbar -->
-  <nav class="navbar">
-    <div class="brand-toggle" onclick="toggleSidebar()">
-      <span class="brand-icon">&#9776;</span>
-      <span>STAFFBOOK</span>
-    </div>
-    <span id="currentPageTitle" style="font-size: 0.88rem; color: #64748b; font-weight: 500;">Dashboard Overview</span>
-  </nav>
-
-  <div class="container">
-    <!-- PAGE 1: DASHBOARD -->
-    <section id="dashboard" class="page-section active">
-      <div class="banner">
-        <h2>StaffBook Employee Management Portal</h2>
-        <p style="font-size: 0.9rem; opacity: 0.92; margin-top: 4px;">
-          Powered by Java Collection Framework (HashMap, HashSet & ArrayList)
-        </p>
+  <!-- Add / Modify Form -->
+  <div class="card">
+    <h2 id="formTitle">Add Employee</h2>
+    <div class="form-grid">
+      <div>
+        <label for="empId">Employee ID</label>
+        <input type="text" id="empId" placeholder="e.g. 101" />
       </div>
-      <div class="stats-grid">
-        <div class="card">
-          <div class="detail-label">Total Employees (HashMap)</div>
-          <h2 id="totalEmpCount" style="margin-top: 8px; font-size: 1.8rem;">0</h2>
-        </div>
-        <div class="card">
-          <div class="detail-label">Active Departments (HashSet)</div>
-          <h2 id="totalDeptCount" style="margin-top: 8px; font-size: 1.8rem;">0</h2>
-        </div>
-        <div class="card">
-          <div class="detail-label">Monthly Payroll</div>
-          <h2 id="totalPayroll" style="margin-top: 8px; font-size: 1.8rem; color: #2563eb;">₹0</h2>
-        </div>
+      <div>
+        <label for="empName">Name</label>
+        <input type="text" id="empName" placeholder="e.g. Ananya Verma" />
       </div>
-    </section>
-
-    <!-- PAGE 2: ADD EMPLOYEE -->
-    <section id="add-emp" class="page-section">
-      <div class="card">
-        <h3>Add New Employee</h3>
-        <label>Employee ID</label>
-        <input type="text" id="empId" placeholder="e.g., 103" />
-        <label>Full Name</label>
-        <input type="text" id="empName" placeholder="e.g., Kavya Menon" />
-        <label>Department</label>
+      <div>
+        <label for="empDept">Department</label>
         <select id="empDept">
           <option value="HR">HR</option>
           <option value="Engineering">Engineering</option>
           <option value="Finance">Finance</option>
           <option value="Operations">Operations</option>
         </select>
-        <label>Role / Designation</label>
-        <input type="text" id="empRole" placeholder="e.g., Systems Analyst" />
-        <label>Monthly Salary (₹)</label>
-        <input type="number" id="empSalary" placeholder="e.g., 65000" />
-        <button class="action-btn btn-teal" onclick="addEmployee()">+ Save Employee</button>
       </div>
-    </section>
-
-    <!-- PAGE 3: EMPLOYEE DETAILS -->
-    <section id="emp-details" class="page-section">
-      <div class="card">
-        <h3>Select Employee Details</h3>
-        <label>Choose an Employee</label>
-        <select id="inspectEmpSelect" onchange="viewEmployeeProfile()">
-          <option value="">-- Select Employee --</option>
-        </select>
-        <div id="empProfileCard" class="profile-box">
-          <p style="margin-bottom: 8px;"><strong>Employee ID:</strong> <span id="profId"></span></p>
-          <p style="margin-bottom: 8px;"><strong>Full Name:</strong> <span id="profName"></span></p>
-          <p style="margin-bottom: 8px;"><strong>Department:</strong> <span id="profDept"></span></p>
-          <p style="margin-bottom: 8px;"><strong>Designation:</strong> <span id="profRole"></span></p>
-          <p><strong>Monthly Salary:</strong> <span id="profSalary" style="color: #2563eb; font-weight: 700;"></span></p>
-        </div>
+      <div>
+        <label for="empRole">Designation</label>
+        <input type="text" id="empRole" placeholder="e.g. Developer" />
       </div>
-    </section>
-
-    <!-- PAGE 4: UPDATE / REMOVE -->
-    <section id="update-emp" class="page-section">
-      <div class="card" style="margin-bottom: 20px;">
-        <h3>Update Salary or Role</h3>
-        <label>Select Employee</label>
-        <select id="updateEmpSelect"></select>
-        <label>New Role (Optional)</label>
-        <input type="text" id="newRole" placeholder="Leave blank to keep current role" />
-        <label>New Monthly Salary (₹)</label>
-        <input type="number" id="newSalary" placeholder="Enter new salary" />
-        <button class="action-btn btn-blue" onclick="updateEmployee()">Update Record</button>
+      <div>
+        <label for="empSalary">Salary (₹)</label>
+        <input type="number" id="empSalary" placeholder="e.g. 60000" />
       </div>
+    </div>
 
-      <div class="card">
-        <h3>Remove Employee</h3>
-                                                                                                  
+    <div class="btn-row">
+      <button class="btn-save" id="saveBtn" onclick="saveEmployee()">Add Employee</button>
+      <button class="btn-cancel" id="cancelBtn" onclick="resetForm()">Cancel Edit</button>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="card">
+    <h2>Employee Records (<span id="empCount">0</span>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Salary (₹)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="empTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const employees = new Map();
+  let editingId = null;
+
+  // Initial sample rows
+  employees.set("101", { id: "101", name: "Ananya Verma", dept: "HR", role: "HR Lead", salary: 70000 });
+  employees.set("102", { id: "102", name: "Rohan Nair", dept: "Engineering", role: "Developer", salary: 55000 });
+
+  function renderTable() {
+    const tbody = document.getElementById("empTableBody");
+    tbody.innerHTML = "";
+
+    employees.forEach((emp) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${emp.id}</td>
+        <td>${emp.name}</td>
+        <td>${emp.dept}</td>
+        <td>${emp.role}</td>
+        <td>₹${emp.salary.toLocaleString("en-IN")}</td>
+        <td class="actions">
+          <button class="btn-edit" onclick="editEmployee('${emp.id}')">Modify</button>
+          <button class="btn-delete" onclick="deleteEmployee('${emp.id}')">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    document.getElementById("empCount").textContent = employees.size;
+  }
+
+  function saveEmployee() {
+    const id = document.getElementById("empId").value.trim();
+    const name = document.getElementById("empName").value.trim();
+    const dept = document.getElementById("empDept").value;
+    const role = document.getElementById("empRole").value.trim();
+    const salary = parseFloat(document.getElementById("empSalary").value);
+
+    if (!id || !name || !role || isNaN(salary) || salary < 0) {
+      alert("Please fill out all fields properly.");
+      return;
+    }
+
+    if (editingId === null && employees.has(id)) {
+      alert("Employee ID already exists.");
+      return;
+    }
+
+    employees.set(id, { id, name, dept, role, salary });
+    resetForm();
+    renderTable();
+  }
+
+  function editEmployee(id) {
+    const emp = employees.get(id);
+    if (!emp) return;
+
+    editingId = id;
+    document.getElementById("empId").value = emp.id;
+    document.getElementById("empId").disabled = true;
+    document.getElementById("empName").value = emp.name;
+    document.getElementById("empDept").value = emp.dept;
+    document.getElementById("empRole").value = emp.role;
+    document.getElementById("empSalary").value = emp.salary;
+
+    document.getElementById("formTitle").textContent = "Modify Employee (ID: " + id + ")";
+    document.getElementById("saveBtn").textContent = "Update Employee";
+    document.getElementById("cancelBtn").style.display = "inline-block";
+  }
+
+  function deleteEmployee(id) {
+    if (confirm("Delete employee ID " + id + "?")) {
+      employees.delete(id);
+      if (editingId === id) resetForm();
+      renderTable();
+    }
+  }
+
+  function resetForm() {
+    editingId = null;
+    document.getElementById("empId").value = "";
+    document.getElementById("empId").disabled = false;
+    document.getElementById("empName").value = "";
+    document.getElementById("empDept").value = "HR";
+    document.getElementById("empRole").value = "";
+    document.getElementById("empSalary").value = "";
+
+    document.getElementById("formTitle").textContent = "Add Employee";
+    document.getElementById("saveBtn").textContent = "Add Employee";
+    document.getElementById("cancelBtn").style.display = "none";
+  }
+
+  renderTable();
+</script>
+
+</body>
+</html>
