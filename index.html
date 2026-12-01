@@ -1,204 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StaffBook | Employee Management System</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #f1f5f9; margin: 0; color: #0f172a; }
-        nav { background: #0f172a; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-        nav .brand { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; }
-        nav .brand span { color: white; }
-        nav .meta { font-size: 13px; color: #94a3b8; }
-        .hero { background: linear-gradient(135deg, #0284c7, #2563eb); color: white; padding: 22px; text-align: center; }
-        .hero h1 { margin: 0 0 6px; font-size: 24px; }
-        .hero p { margin: 0; font-size: 14px; opacity: 0.9; }
-        .container { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
-        .stat-box { background: white; padding: 16px; border-radius: 10px; border-left: 5px solid #0284c7; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .stat-box small { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 11px; }
-        .stat-box div { font-size: 22px; font-weight: 700; margin-top: 4px; color: #0f172a; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 20px; }
-        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-        .card h3 { margin: 0 0 14px; font-size: 17px; color: #0369a1; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-        label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-top: 8px; }
-        input, select, button { width: 100%; padding: 10px; margin-top: 4px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
-        button { background: #0284c7; color: white; border: none; font-weight: 700; cursor: pointer; margin-top: 12px; }
-        button:hover { background: #0369a1; }
-        .btn-green { background: #16a34a; }
-        .btn-red { background: #dc2626; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
-        th { background: #f8fafc; color: #475569; }
-        .badge { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
-        .dept-pill { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-        .log { background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 13px; max-height: 200px; overflow-y: auto; line-height: 1.6; }
-        footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultBank | Java Collection Banking Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    
+    /* Soothing Light Palette */
+    body {
+      background-color: #f4f7f9;
+      color: #2c3e50;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 14px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .brand-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1e293b;
+    }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      background-color: #0d9488;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    /* Left Collapsible Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -340px;
+      width: 320px;
+      height: 100%;
+      background-color: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 22px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: 4px 0 20px rgba(15, 23, 42, 0.08);
+    }
+    .sidebar.open { left: 0; }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: #0f172a; }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(1px);
+      z-index: 999;
+    }
+    .overlay.active { display: block; }
+
+    /* Sidebar Account Details Card */
+    .detail-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .detail-row { margin-bottom: 12px; font-size: 0.9rem; }
+    .detail-label {
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .detail-value { color: #1e293b; font-weight: 600; margin-top: 2px; }
+    .history-list {
+      margin-top: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: #475569;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+    .history-list div { padding: 5px 0; border-bottom: 1px solid #edf2f7; }
+
+    /* Soothing Banner */
+    .banner {
+      background: linear-gradient(120deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 16px;
+      margin: 18px auto;
+      max-width: 1070px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 15px 40px; }
+    .stats-grid, .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 14px; color: #1e293b; }
+    label { display: block; font-size: 0.82rem; font-weight: 500; color: #475569; margin: 10px 0 4px; }
+    
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      color: #1e293b;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0d9488;
+      background-color: #ffffff;
+    }
+
+    button.action-btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.action-btn:hover { opacity: 0.92; }
+    .btn-teal { background-color: #0d9488; }
+    .btn-blue { background-color: #2563eb; }
+    .btn-slate { background-color: #475569; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #e2e8f0; }
+    th { color: #64748b; font-size: 0.78rem; text-transform: uppercase; background-color: #f8fafc; }
+    tbody tr:hover { background-color: #f1f5f9; }
+
+    .log-box { max-height: 150px; overflow-y: auto; font-size: 0.85rem; color: #475569; }
+    .log-box div { padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
+    .badge {
+      font-size: 0.75rem;
+      background-color: #ccfbf1;
+      color: #0f766e;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+  </style>
 </head>
 <body>
 
-<nav>
-    <div class="brand">📘 STAFF<span>BOOK</span></div>
-    <div class="meta">Simple Employee Directory & Payroll System</div>
-</nav>
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-<div class="hero">
-    <h1>StaffBook Employee Management Portal</h1>
-    <p>Powered by Java Collection Framework (HashMap, HashSet & ArrayList)</p>
-</div>
-
-<div class="container">
-    <div class="stats">
-        <div class="stat-box"><small>Total Employees</small><div id="totalEmp">2</div></div>
-        <div class="stat-box" style="border-color:#16a34a;"><small>Departments (HashSet)</small><div id="totalDept">2</div></div>
-        <div class="stat-box" style="border-color:#ea580c;"><small>Monthly Payroll</small><div id="totalPayroll">₹1,23,000</div></div>
+  <!-- Left Collapsible Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Account Inspector</h3>
+      <button class="close-btn" onclick="toggleSidebar()">&times;</button>
     </div>
 
-    <div class="grid">
-        <div class="card">
-            <h3>1. Add New Employee</h3>
-            <label>Employee ID</label>
-            <input type="text" id="empId" placeholder="e.g., EMP103">
-            <label>Full Name</label>
-            <input type="text" id="empName" placeholder="e.g., Gowri">
-            <label>Department</label>
-            <select id="empDept">
-                <option value="Engineering">Engineering</option>
-                <option value="HR">HR</option>
-                <option value="Finance">Finance</option>
-                <option value="Marketing">Marketing</option>
-            </select>
-            <label>Role / Designation</label>
-            <input type="text" id="empRole" placeholder="e.g., Software Engineer">
-            <label>Monthly Salary (₹)</label>
-            <input type="number" id="empSalary" placeholder="e.g., 70000">
-            <button class="btn-green" onclick="addEmployee()">+ Add to StaffBook</button>
-        </div>
+    <label for="sidebarAccSelect">Select Bank Account</label>
+    <select id="sidebarAccSelect" onchange="showAccountDetails()">
+      <option value="">-- Choose an Account --</option>
+    </select>
 
-        <div class="card">
-            <h3>2. Update Salary / Role</h3>
-            <label>Select Employee</label>
-            <select id="updateEmpSelect"></select>
-            <label>New Role (Optional)</label>
-            <input type="text" id="newRole" placeholder="Leave blank to keep current role">
-            <label>New Monthly Salary (₹)</label>
-            <input type="number" id="newSalary" placeholder="Enter new salary">
-            <button onclick="updateEmployee()">Update Record</button>
-        </div>
+    <div id="sidebarDetailsContainer" class="detail-card" style="display: none;">
+      <div class="detail-row">
+        <div class="detail-label">Account Number</div>
+        <div class="detail-value" id="detAccNo">-</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Account Holder</div>
+        <div class="detail-value" id="detName">-</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Account Type</div>
+        <div class="detail-value" id="detType">-</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Available Balance</div>
+        <div class="detail-value" id="detBalance" style="color: #0d9488; font-size: 1.15rem;">-</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Statement History (ArrayList)</div>
+        <div class="history-list" id="detHistory"></div>
+      </div>
+    </div>
+  </aside>
 
-        <div class="card">
-            <h3>3. Filter & Remove</h3>
-            <label>Filter by Department</label>
-            <select id="filterDept" onchange="render()">
-                <option value="ALL">Show All Departments</option>
-            </select>
-            <label style="margin-top:16px;">Remove Employee</label>
-            <select id="removeEmpSelect"></select>
-            <button class="btn-red" onclick="removeEmployee()">Remove from StaffBook</button>
-        </div>
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="brand-toggle" onclick="toggleSidebar()" title="Open Account Inspector">
+      <span class="brand-icon">&#9776;</span>
+      <span>VAULTBANK</span>
+    </div>
+    <span style="font-size: 0.85rem; color: #64748b;">Core Banking & Ledger Portal</span>
+  </nav>
+
+  <!-- Banner -->
+  <div style="padding: 0 15px;">
+    <div class="banner">
+      <h2>VaultBank Digital Banking System</h2>
+      <p style="font-size: 0.88rem; opacity: 0.92; margin-top: 4px;">
+        Powered by Java Collection Framework (HashMap & ArrayList)
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Stats Row -->
+    <div class="stats-grid">
+      <div class="card">
+        <div class="detail-label">Active Accounts (HashMap)</div>
+        <h2 id="totalAccCount" style="margin-top: 6px; color: #0f172a;">0</h2>
+      </div>
+      <div class="card">
+        <div class="detail-label">Total Bank Liquidity</div>
+        <h2 id="totalLiquidity" style="margin-top: 6px; color: #0d9488;">₹0</h2>
+      </div>
+      <div class="card">
+        <div class="detail-label">Total Transactions (ArrayList)</div>
+        <h2 id="totalTxCount" style="margin-top: 6px; color: #0f172a;">0</h2>
+      </div>
     </div>
 
-    <div class="card" style="margin-bottom: 20px;">
-        <h3>StaffBook Directory <span class="badge">HashMap&lt;String, Employee&gt;</span></h3>
-        <table>
-            <thead>
-                <tr><th>Emp ID</th><th>Name</th><th>Department</th><th>Role</th><th>Salary (₹)</th></tr>
-            </thead>
-            <tbody id="empTable"></tbody>
-        </table>
-    </div>
+    <!-- Action Forms -->
+    <div class="forms-grid">
+      <!-- 1. Open Account -->
+      <div class="card">
+        <h3>1. Open New Account</h3>
+        <label>Account Number</label>
+        <input type="text" id="accNum" placeholder="e.g., SB1003" />
+        <label>Account Holder Name</label>
+        <input type="text" id="accName" placeholder="e.g., Aarav Sharma" />
+        <label>Account Type</label>
+        <select id="accType">
+          <option value="Savings">Savings</option>
+          <option value="Current">Current</option>
+          <option value="Salary">Salary</option>
+        </select>
+        <label>Initial Deposit (₹)</label>
+        <input type="number" id="initDeposit" placeholder="e.g., 25000" />
+        <button class="action-btn btn-teal" onclick="createAccount()">+ Create Account</button>
+      </div>
 
-    <div class="card">
-        <h3>Activity Log <span class="badge">ArrayList&lt;String&gt;</span></h3>
-        <div class="log" id="hrLog"></div>
-    </div>
-</div>
+      <!-- 2. Deposit / Withdraw -->
+      <div class="card">
+        <h3>2. Deposit / Withdraw</h3>
+        <label>Select Account</label>
+        <select id="txAccSelect"></select>
+        <label>Transaction Type</label>
+        <select id="txType">
+          <option value="DEPOSIT">Deposit (+)</option>
+          <option value="WITHDRAW">Withdraw (-)</option>
+        </select>
+        <label>Amount (₹)</label>
+        <input type="number" id="txAmount" placeholder="Enter amount" />
+        <button class="action-btn btn-blue" onclick="processTransaction()">Execute Transaction</button>
+      </div>
 
-<footer>
-    StaffBook Employee Management System — Developed by Gowri
-</footer>
-
-<script>
-    const employees = {
-        "EMP101": { name: "Aarav Sharma", dept: "Engineering", role: "Java Developer", salary: 65000 },
-        "EMP102": { name: "Priya Patel", dept: "HR", role: "HR Manager", salary: 58000 }
-    };
-
-    const logs = [
-        "[System] StaffBook initialized with 2 active employees."
-    ];
-
-    function addLog(msg) {
-        const time = new Date().toLocaleTimeString();
-        logs.unshift(`[${time}] ${msg}`);
-        render();
-    }
-
-    function addEmployee() {
-        const id = document.getElementById("empId").value.trim().toUpperCase();
-        const name = document.getElementById("empName").value.trim();
-        const dept = document.getElementById("empDept").value;
-        const role = document.getElementById("empRole").value.trim();
-        const salary = parseFloat(document.getElementById("empSalary").value);
-
-        if (!id || !name || !role || isNaN(salary) || salary <= 0) return alert("Please fill all fields properly.");
-        if (employees[id]) return alert("Employee ID already exists!");
-
-        employees[id] = { name, dept, role, salary };
-        addLog(`ADDED: ${name} (${id}) joined ${dept} as ${role} at ₹${salary.toLocaleString("en-IN")}/mo`);
-
-        document.getElementById("empId").value = "";
-        document.getElementById("empName").value = "";
-        document.getElementById("empRole").value = "";
-        document.getElementById("empSalary").value = "";
-    }
-
-    function updateEmployee() {
-        const id = document.getElementById("updateEmpSelect").value;
-        const newRole = document.getElementById("newRole").value.trim();
-        const newSalary = parseFloat(document.getElementById("newSalary").value);
-
-        if (!employees[id]) return alert("No employee selected.");
-        if (!newRole && (isNaN(newSalary) || newSalary <= 0)) return alert("Enter a new role or valid salary.");
-
-        if (newRole) employees[id].role = newRole;
-        if (!isNaN(newSalary) && newSalary > 0) employees[id].salary = newSalary;
-
-        addLog(`UPDATED: ${employees[id].name} (${id}) -> Role: ${employees[id].role}, Salary: ₹${employees[id].salary.toLocaleString("en-IN")}`);
-        document.getElementById("newRole").value = "";
-        document.getElementById("newSalary").value = "";
-    }
-
-    function removeEmployee() {
-        const id = document.getElementById("removeEmpSelect").value;
-        if (!employees[id]) return alert("No employee selected.");
-        const name = employees[id].name;
-        delete employees[id];
-        addLog(`REMOVED: ${name} (${id}) removed from StaffBook.`);
-    }
-
-    function render() {
-        const tbody = document.getElementById("empTable");
-        const updateSel = document.getElementById("updateEmpSelect");
-        const removeSel = document.getElementById("removeEmpSelect");
-        const filterSel = document.getElementById("filterDept");
-        const currentFilter = filterSel.value || "ALL";
-
-        tbody.innerHTML = "";
-        updateSel.innerHTML = "";
-        removeSel.innerHTML = "";
-
-        const deptSet = new Set();
-        let totalPayroll = 0;
-        const keys = Object.keys(employees);
-
-        keys.forEach(id => {
-            const emp = employees[id];
-            deptSet.add(emp.dept);
-            totalPayroll += emp.salary;
-
-            const opt = `<option value="${id}">${id} - ${emp.name} (${emp.dept})</option>`;
-            updateSel.innerHTML += opt;
-              
+      <!-- 3. Fund Transfer -->
+      <div class="card">
+        <h3>3. Fund Transfer</h3>
+        <label>From Account (Sender)</label>
+        <select id="fromAccSelect"></select>
+        <label>To Account (Receiver)</label>
+        
