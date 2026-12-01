@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaffBook | Employee Management System</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f1f5f9; margin: 0; color: #0f172a; }
+        nav { background: #0f172a; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        nav .brand { font-size: 22px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; }
+        nav .brand span { color: white; }
+        nav .meta { font-size: 13px; color: #94a3b8; }
+        .hero { background: linear-gradient(135deg, #0284c7, #2563eb); color: white; padding: 22px; text-align: center; }
+        .hero h1 { margin: 0 0 6px; font-size: 24px; }
+        .hero p { margin: 0; font-size: 14px; opacity: 0.9; }
+        .container { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .stat-box { background: white; padding: 16px; border-radius: 10px; border-left: 5px solid #0284c7; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .stat-box small { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 11px; }
+        .stat-box div { font-size: 22px; font-weight: 700; margin-top: 4px; color: #0f172a; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+        .card h3 { margin: 0 0 14px; font-size: 17px; color: #0369a1; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+        label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-top: 8px; }
+        input, select, button { width: 100%; padding: 10px; margin-top: 4px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
+        button { background: #0284c7; color: white; border: none; font-weight: 700; cursor: pointer; margin-top: 12px; }
+        button:hover { background: #0369a1; }
+        .btn-green { background: #16a34a; }
+        .btn-red { background: #dc2626; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; }
+        .badge { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+        .dept-pill { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .log { background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 13px; max-height: 200px; overflow-y: auto; line-height: 1.6; }
+        footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">📘 STAFF<span>BOOK</span></div>
+    <div class="meta">Simple Employee Directory & Payroll System</div>
+</nav>
+
+<div class="hero">
+    <h1>StaffBook Employee Management Portal</h1>
+    <p>Powered by Java Collection Framework (HashMap, HashSet & ArrayList)</p>
+</div>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat-box"><small>Total Employees</small><div id="totalEmp">2</div></div>
+        <div class="stat-box" style="border-color:#16a34a;"><small>Departments (HashSet)</small><div id="totalDept">2</div></div>
+        <div class="stat-box" style="border-color:#ea580c;"><small>Monthly Payroll</small><div id="totalPayroll">₹1,23,000</div></div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>1. Add New Employee</h3>
+            <label>Employee ID</label>
+            <input type="text" id="empId" placeholder="e.g., EMP103">
+            <label>Full Name</label>
+            <input type="text" id="empName" placeholder="e.g., Gowri">
+            <label>Department</label>
+            <select id="empDept">
+                <option value="Engineering">Engineering</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+            <label>Role / Designation</label>
+            <input type="text" id="empRole" placeholder="e.g., Software Engineer">
+            <label>Monthly Salary (₹)</label>
+            <input type="number" id="empSalary" placeholder="e.g., 70000">
+            <button class="btn-green" onclick="addEmployee()">+ Add to StaffBook</button>
+        </div>
+
+        <div class="card">
+            <h3>2. Update Salary / Role</h3>
+            <label>Select Employee</label>
+            <select id="updateEmpSelect"></select>
+            <label>New Role (Optional)</label>
+            <input type="text" id="newRole" placeholder="Leave blank to keep current role">
+            <label>New Monthly Salary (₹)</label>
+            <input type="number" id="newSalary" placeholder="Enter new salary">
+            <button onclick="updateEmployee()">Update Record</button>
+        </div>
+
+        <div class="card">
+            <h3>3. Filter & Remove</h3>
+            <label>Filter by Department</label>
+            <select id="filterDept" onchange="render()">
+                <option value="ALL">Show All Departments</option>
+            </select>
+            <label style="margin-top:16px;">Remove Employee</label>
+            <select id="removeEmpSelect"></select>
+            <button class="btn-red" onclick="removeEmployee()">Remove from StaffBook</button>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+        <h3>StaffBook Directory <span class="badge">HashMap&lt;String, Employee&gt;</span></h3>
+        <table>
+            <thead>
+                <tr><th>Emp ID</th><th>Name</th><th>Department</th><th>Role</th><th>Salary (₹)</th></tr>
+            </thead>
+            <tbody id="empTable"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Activity Log <span class="badge">ArrayList&lt;String&gt;</span></h3>
+        <div class="log" id="hrLog"></div>
+    </div>
+</div>
+
+<footer>
+    StaffBook Employee Management System — Developed by Gowri
+</footer>
+
+<script>
+    const employees = {
+        "EMP101": { name: "Aarav Sharma", dept: "Engineering", role: "Java Developer", salary: 65000 },
+        "EMP102": { name: "Priya Patel", dept: "HR", role: "HR Manager", salary: 58000 }
+    };
+
+    const logs = [
+        "[System] StaffBook initialized with 2 active employees."
+    ];
+
+    function addLog(msg) {
+        const time = new Date().toLocaleTimeString();
+        logs.unshift(`[${time}] ${msg}`);
+        render();
+    }
+
+    function addEmployee() {
+        const id = document.getElementById("empId").value.trim().toUpperCase();
+        const name = document.getElementById("empName").value.trim();
+        const dept = document.getElementById("empDept").value;
+        const role = document.getElementById("empRole").value.trim();
+        const salary = parseFloat(document.getElementById("empSalary").value);
+
+        if (!id || !name || !role || isNaN(salary) || salary <= 0) return alert("Please fill all fields properly.");
+        if (employees[id]) return alert("Employee ID already exists!");
+
+        employees[id] = { name, dept, role, salary };
+        addLog(`ADDED: ${name} (${id}) joined ${dept} as ${role} at ₹${salary.toLocaleString("en-IN")}/mo`);
+
+        document.getElementById("empId").value = "";
+        document.getElementById("empName").value = "";
+        document.getElementById("empRole").value = "";
+        document.getElementById("empSalary").value = "";
+    }
+
+    function updateEmployee() {
+        const id = document.getElementById("updateEmpSelect").value;
+        const newRole = document.getElementById("newRole").value.trim();
+        const newSalary = parseFloat(document.getElementById("newSalary").value);
+
+        if (!employees[id]) return alert("No employee selected.");
+        if (!newRole && (isNaN(newSalary) || newSalary <= 0)) return alert("Enter a new role or valid salary.");
+
+        if (newRole) employees[id].role = newRole;
+        if (!isNaN(newSalary) && newSalary > 0) employees[id].salary = newSalary;
+
+        addLog(`UPDATED: ${employees[id].name} (${id}) -> Role: ${employees[id].role}, Salary: ₹${employees[id].salary.toLocaleString("en-IN")}`);
+        document.getElementById("newRole").value = "";
+        document.getElementById("newSalary").value = "";
+    }
+
+    function removeEmployee() {
+        const id = document.getElementById("removeEmpSelect").value;
+        if (!employees[id]) return alert("No employee selected.");
+        const name = employees[id].name;
+        delete employees[id];
+        addLog(`REMOVED: ${name} (${id}) removed from StaffBook.`);
+    }
+
+    function render() {
+        const tbody = document.getElementById("empTable");
+        const updateSel = document.getElementById("updateEmpSelect");
+        const removeSel = document.getElementById("removeEmpSelect");
+        const filterSel = document.getElementById("filterDept");
+        const currentFilter = filterSel.value || "ALL";
+
+        tbody.innerHTML = "";
+        updateSel.innerHTML = "";
+        removeSel.innerHTML = "";
+
+        const deptSet = new Set();
+        let totalPayroll = 0;
+        const keys = Object.keys(employees);
+
+        keys.forEach(id => {
+            const emp = employees[id];
+            deptSet.add(emp.dept);
+            totalPayroll += emp.salary;
+
+            const opt = `<option value="${id}">${id} - ${emp.name} (${emp.dept})</option>`;
+            updateSel.innerHTML += opt;
+              
